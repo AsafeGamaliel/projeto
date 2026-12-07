@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedra, Papel e Tesoura</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Barra de acessibilidade -->
+    <header class="barra-acessibilidade" aria-label="Opções de acessibilidade">
+        <button type="button" id="btnDiminuirFonte" aria-label="Diminuir tamanho da fonte">A-</button>
+        <button type="button" id="btnAumentarFonte" aria-label="Aumentar tamanho da fonte">A+</button>
+        <button type="button" id="btnTema" aria-label="Alternar tema">Tema: Claro</button>
+    </header>
+
+    <main class="container">
+        <h1>Pedra, Papel e Tesoura</h1>
+
+        <!-- TELA 1: Identificação do jogador -->
+        <section id="telaIdentificacao" class="tela">
+            <h2>Identifique-se</h2>
+            <form id="formNome" novalidate>
+                <label for="inputNome">Nome ou apelido:</label>
+                <input type="text" id="inputNome" maxlength="20" autocomplete="off"
+                       placeholder="Ex.: Vinicius" aria-describedby="erroNome dicaNome">
+                <p id="dicaNome" class="dica">De 3 a 20 caracteres: letras, números, espaço, _ ou -. Deve começar com uma letra.</p>
+                <p id="erroNome" class="erro" role="alert"></p>
+                <button type="submit" class="btn-principal">Entrar</button>
+            </form>
+        </section>
+
+        <!-- TELA 2: Jogo -->
+        <section id="telaJogo" class="tela escondido">
+            <div class="info-jogador">
+                <p>Jogador: <strong id="nomeJogador"></strong></p>
+                <p>Pontuação: <strong id="pontuacao">0</strong></p>
+            </div>
+
+            <div class="estatisticas">
+                <span>Vitórias: <strong id="qtdVitorias">0</strong></span>
+                <span>Empates: <strong id="qtdEmpates">0</strong></span>
+                <span>Derrotas: <strong id="qtdDerrotas">0</strong></span>
+            </div>
+
+            <h2>Escolha sua jogada</h2>
+            <div class="opcoes" role="group" aria-label="Opções de jogada">
+                <button type="button" class="opcao" data-jogada="pedra" aria-pressed="false">
+                    <span class="emoji" aria-hidden="true">✊</span> Pedra
+                </button>
+                <button type="button" class="opcao" data-jogada="papel" aria-pressed="false">
+                    <span class="emoji" aria-hidden="true">✋</span> Papel
+                </button>
+                <button type="button" class="opcao" data-jogada="tesoura" aria-pressed="false">
+                    <span class="emoji" aria-hidden="true">✌️</span> Tesoura
+                </button>
+            </div>
+
+            <button type="button" id="btnJogar" class="btn-principal" disabled>Jogar!</button>
+
+            <!-- Resultado da rodada -->
+            <div id="areaResultado" class="resultado" aria-live="polite">
+                <p id="textoJogadas">Escolha uma opção e clique em "Jogar!"</p>
+                <p id="textoResultado" class="texto-resultado"></p>
+            </div>
+
+            <div class="acoes-secundarias">
+                <button type="button" id="btnZerar">Zerar pontuação</button>
+                <button type="button" id="btnTrocarJogador">Trocar jogador</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <p>Projeto Prático – ARQPGW2 – IFSP Câmpus Araraquara</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
